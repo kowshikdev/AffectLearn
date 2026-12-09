@@ -1,12 +1,14 @@
 # AffectLearn: A Sentiment-Aware Adaptive STEM Tutor
 
-AffectLearn is a cutting-edge, AI-powered educational platform that delivers personalized STEM tutoring by dynamically adapting explanations, quizzes, and instructional tone based on the learner’s emotional state. Combining LoRA-tuned language models, multimodal emotion recognition, and retrieval-augmented content generation, AffectLearn creates a truly human-like, empathetic digital learning assistant.
+AffectLearn is an AI tutor for STEM that adapts explanations, quizzes, and instructional tone to the learner's emotional state. It combines a LoRA-tuned language model, multimodal emotion recognition, and retrieval-augmented generation over OpenStax textbooks.
+
+Presented at **ICCIS 2025**; in press. See [Publication](#-publication).
 
 ---
 
 ## ✨ Key Features
 
--   **LoRA-Tuned LLMs:** Lightweight, instruction-optimized TinyLLaMA model for STEM Q&A and explanations, fine-tuned on AllenAI ARC and SciQ datasets.
+-   **LoRA-Tuned LLMs:** Lightweight, instruction-optimized TinyLLaMA model for STEM Q&A and explanations, fine-tuned on ~35K AllenAI ARC and SciQ question-answer pairs.
 -   **Multimodal Emotion Recognition:** Real-time adaptation using text sentiment (RoBERTa), speech-to-text transcription (Whisper), and facial stress analysis from webcam feeds (FER2013-trained CNN).
 -   **Retrieval-Augmented Generation (RAG):** Ensures factual and curriculum-aligned answers by retrieving relevant content from OpenStax textbooks indexed by FAISS.
 -   **Dynamic Quiz & Explanation Generation:** Adapts quiz complexity and explanation style based on the user's detected emotional state (e.g., stress, confusion) and cognitive performance.
@@ -108,17 +110,56 @@ AffectLearn's architecture is designed for real-time, emotionally intelligent tu
 
 ---
 
-## 📜 Publications
+## 📊 Results
 
-If you use this project in your research, please cite our paper:
+Reported in the paper:
 
-Kowshik Padala, Thota Rahul, Peruri Teja Sai Sathwik, and Simi Surendran. "AffectLearn: A Sentiment-Aware Adaptive STEM Tutor with LORA-Tuned Instructional LLMs and Multimodal Emotion Feedback." *In Proceedings of the CIMA 2025 Conference.*
+| Component | Result |
+| --- | --- |
+| Fine-tuning | LoRA on TinyLLaMA, ~35K ARC/SciQ pairs, single 8 GB GPU |
+| Retrieval | FAISS over OpenStax textbooks |
+| Text sentiment | RoBERTa, 88.6% accuracy (CMU-MOSEI) |
+| Facial affect | CNN, 75.4% accuracy (FER2013) |
+| Generated explanations | BLEU 0.451, ROUGE-L 0.772, Flesch reading ease 71.1 |
+| User study | 12 students, 85.2% approval |
+
+---
+
+## 📜 Publication
+
+If you use this project in your research, please cite:
+
+K. Padala, R. Thota, P. T. S. Sathwik, S. Surendran. **"AffectLearn: A Sentiment-Aware Adaptive STEM Tutor with LoRA-Tuned Instructional LLMs and Multimodal Emotion Feedback."** ICCIS 2025. Presented; in press.
+
+```bibtex
+@inproceedings{padala2025affectlearn,
+  author    = {Padala, Kowshik and Thota, R. and Sathwik, P. T. S. and Surendran, S.},
+  title     = {AffectLearn: A Sentiment-Aware Adaptive STEM Tutor with LoRA-Tuned Instructional LLMs and Multimodal Emotion Feedback},
+  booktitle = {ICCIS 2025},
+  year      = {2025},
+  note      = {In press}
+}
+```
 
 ---
 
 ## ⚖️ License
 
-This project is released under the MIT License.
+The **code** is released under the MIT License (see [LICENSE](LICENSE)).
+
+### Third-party data & models
+
+The MIT licence does not cover the following:
+
+| Item | Source | Licence |
+| --- | --- | --- |
+| LoRA adapter weights (`backend/model/lora-tinyllama-stem-10k/`) | Fine-tuned from TinyLlama on ARC and SciQ | **Non-commercial research use only**, because SciQ is CC BY-NC 3.0 |
+| Base model | [TinyLlama](https://github.com/jzhang38/TinyLlama) | Apache-2.0 |
+| ARC | Allen Institute for AI | CC BY-SA 4.0 |
+| SciQ | Allen Institute for AI | CC BY-NC 3.0 |
+| Retrieval corpus | [OpenStax](https://openstax.org) textbooks | CC BY 4.0 (attribution: OpenStax, Rice University) |
+| Facial-affect training data | FER2013 (ICML 2013 challenge) | No explicit licence; research use |
+| Text-sentiment evaluation data | CMU-MOSEI | Research use; see the dataset terms |
 
 ---
 
