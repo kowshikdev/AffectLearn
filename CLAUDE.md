@@ -16,8 +16,8 @@ FAISS (retrieval) · Google Cloud TTS
 
 - `backend/` — FastAPI server, model code, `supabase_client.py`
 - `frontend/` — Next.js app (32 `.tsx`)
-- Model weights committed: `.pt`, `.safetensors` (~65 MB in the working tree,
-  `.git` is ~49 MB)
+- Model weights committed: final LoRA adapter only (`backend/model/lora-tinyllama-stem-10k/`);
+  the intermediate `checkpoint-*` folders were removed from HEAD (still in history)
 
 ## Running
 
@@ -36,9 +36,8 @@ Needs Supabase credentials and a Google Cloud TTS service account.
   committed adapters, and `peft==0.7.1` can all likely go.
 - Deps pinned to late-2023 / early-2024 (`torch==2.1.2`,
   `transformers==4.36.2`, `fastapi==0.104.1`). Expect a real upgrade pass.
-- No tests, no CI, no LICENSE.
+- No tests, no CI. Code is MIT; the LoRA adapter is non-commercial (SciQ is CC BY-NC), see README.
 - Model weights in git — move to LFS or drop them.
-- Only 3 commits, all on 2025-07-20.
 
 ## What's worth keeping
 
